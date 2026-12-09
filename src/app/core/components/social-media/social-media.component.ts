@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, effect, Injector, OnInit } from '@angular/core';
 import { PlatformService } from '../../services/platform.service';
 import { SocialMediaService } from '../../../services/social-media.service';
 
@@ -8,23 +8,32 @@ import { SocialMediaService } from '../../../services/social-media.service';
   templateUrl: './social-media.component.html',
   styleUrl: './social-media.component.css'
 })
-export class SocialMediaComponent implements OnInit, AfterViewInit {
+export class SocialMediaComponent implements OnInit {
   constructor(private platformService: PlatformService, 
-    public socialMediaService: SocialMediaService
+    public socialMediaService: SocialMediaService,
+        private injector: Injector,
   ) {
   }
 
 public ngOnInit() {
   this.socialMediaService.getTikTokVideos();
+ if (this.platformService.isBrowser()) {
+      effect(() => {
+        const videos = this.socialMediaService.videos();
+
+        if (videos.length) {
+          setTimeout(() => this.loadTikTokScript());
+        }
+      }, { injector: this.injector });
+    }
 }
 
-public ngAfterViewInit() {
-  if(this.platformService.isBrowser()){  
-  const tiktokScript = document.createElement('script');
-   tiktokScript.src = "https://www.tiktok.com/embed.js";
-  tiktokScript.async = true;
-  document.body.appendChild(tiktokScript);
-     }
- }
+
+ private loadTikTokScript(): void {
+     const script = document.createElement('script');
+    script.src = 'https://www.tiktok.com/embed.js';
+    script.async = true;
+    document.body.appendChild(script);
+  }
 
 }
