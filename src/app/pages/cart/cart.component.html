@@ -34,7 +34,9 @@
             <p ><b>Texto:</b> {{ product.customDetails.text}} | Fuente: {{product.customDetails.font}} | Color letras: {{product.customDetails.color}} | Altura de las letras: {{product.customDetails.size}} cm    
             </p>
             @if(!product.name.includes('neón')) {
+               @if(product.customDetails.lightColor !== '') {
             <p><b>Color luz:</b> {{ product.customDetails.lightColor ? product.customDetails.lightColor : 'no seleccionado'}}</p>
+               }
               <p><b>Base de aluminio:</b> {{ product.customDetails.base ? 'con base' : 'sin base' }} 
               @if(product.customDetails.base) {
       <span>| Color y medidas de la base: {{ product.customDetails.baseColor }}, {{ product.customDetails.baseWidth }} x {{ product.customDetails.baseHeight }} cm</span>

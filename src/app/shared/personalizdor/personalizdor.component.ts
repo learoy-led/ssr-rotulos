@@ -625,7 +625,7 @@ public onSubmit() {
     text: this.text,
       font: this.font.name,
       color: this.color.name,
-      lightColor: this.lightColor.name,
+      lightColor: this.product.light ? this.lightColor.name : '',
       base: this.base,
       baseColor: this.baseColor?.name,
       baseHeight: this.form.value.baseHeight,
