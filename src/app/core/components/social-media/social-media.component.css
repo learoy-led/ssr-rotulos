@@ -2,16 +2,17 @@
     display: flex;
     gap: 30px;
 justify-content: center;
-padding: 52px 0
+padding: 52px 12px
 }
 
-blockquote {
-    max-width: fit-content;
-    margin: 0 auto; 
+.social-media-post {
     width: 300px;
 height: 533px;
 }
 
+blockquote {
+margin: 0 auto; 
+}
 
 @media screen and (min-width: 1105px) and (max-width: 1465px) {
 .social-media-post:nth-child(4) {
