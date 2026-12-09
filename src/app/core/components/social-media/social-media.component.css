@@ -13,14 +13,20 @@ height: 533px;
 }
 
 
+@media screen and (min-width: 1105px) and (max-width: 1465px) {
+.social-media-post:nth-child(4) {
+    display: none;
+}
+}
+
 @media screen and (max-width: 1104px) {
 .social-media-post:nth-child(3), .social-media-post:nth-child(4) {
     display: none;
 }
 }
 
-@media screen and (min-width: 1105px) and (max-width: 1465px) {
-.social-media-post:nth-child(4) {
-    display: none;
+@media screen and (max-width: 669px) {
+.social-media-posts {
+flex-direction: column;
 }
 }
