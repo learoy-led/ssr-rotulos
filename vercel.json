@@ -8,8 +8,15 @@
   },
   "routes": [
     {
+      "src": "^/rotulos-luminosos/?$",
+        "headers": {
+        "Location": "/catalogo"
+      },
+      "status": 308
+    },
+    {
       "src": "/(.*)",
       "dest": "/api"
-    }
+    }    
   ]
 }
