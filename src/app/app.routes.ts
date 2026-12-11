@@ -163,41 +163,6 @@ export const routes: Routes = [
     title: 'Tu pedido | RÓTULOS LEAROY',
   },
   {
-  path: 'rotulos-luminosos/cartel-luminoso-con-metacrilato-incrustado',
-  redirectTo: '/letras-corporeas',
-  pathMatch: 'full'
-},
-{
-  path: 'rotulos-luminosos/letras-metacrilato-grueso-con-fondo-metalico',
-  redirectTo: '/letras-corporeas',
-  pathMatch: 'full'
-},
-{
-  path: 'rotulos-luminosos/rotulo-retroiluminado-acero-inoxidable',
-  redirectTo: '/letras-corporeas',
-  pathMatch: 'full'
-},
-{
-  path: 'rotulos-luminosos/rotulo-metacrilato-con-caja-de-luz-de-aluminio',
-  redirectTo: '/letras-corporeas/letras-de-aluminio-con-luz-frontal',
-  pathMatch: 'full'
-},
-{
-  path: 'rotulos-luminosos/letras-metacrilato-fino-con-fondo-metalico',
-  redirectTo: '/letras-corporeas',
-  pathMatch: 'full'
-},
-{
-  path: 'letreros-neon/letras-y-figuras-de-neon-flexible',
-  redirectTo: '/letreros-neon/frases-neon',
-  pathMatch: 'full'
-},
-{
-  path: 'letreros-gigantes',
-  redirectTo: '/letras-corporeas',
-  pathMatch: 'full'
-},
-  {
     path: 'pagina-no-encontrada',
     loadComponent: () =>
       import(

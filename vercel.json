@@ -7,6 +7,13 @@
     }
   },
   "routes": [
+     {
+      "src": "^/catalogo/$",
+        "headers": {
+        "Location": "/catalogo"
+      },
+      "status": 308
+    },
     {
       "src": "^/rotulos-luminosos/?$",
         "headers": {
