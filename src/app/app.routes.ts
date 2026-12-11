@@ -167,11 +167,6 @@ export const routes: Routes = [
   redirectTo: '/letras-corporeas',
   pathMatch: 'full'
 },
- {
-  path: 'rotulos-luminosos',
-  redirectTo: '/catalogo',
-  pathMatch: 'full'
-},
 {
   path: 'rotulos-luminosos/letras-metacrilato-grueso-con-fondo-metalico',
   redirectTo: '/letras-corporeas',
@@ -202,8 +197,6 @@ export const routes: Routes = [
   redirectTo: '/letras-corporeas',
   pathMatch: 'full'
 },
-
-
   {
     path: 'pagina-no-encontrada',
     loadComponent: () =>

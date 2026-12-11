@@ -14,9 +14,64 @@
       },
       "status": 308
     },
+     {
+    "src": "^/rotulos-luminosos/cartel-luminoso-con-metacrilato-incrustado/?$",
+    "headers": {
+      "Location": "/letras-corporeas"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/rotulos-luminosos/letras-metacrilato-grueso-con-fondo-metalico/?$",
+    "headers": {
+      "Location": "/letras-corporeas"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/rotulos-luminosos/rotulo-retroiluminado-acero-inoxidable/?$",
+    "headers": {
+      "Location": "/letras-corporeas"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/rotulos-luminosos/rotulo-metacrilato-con-caja-de-luz-de-aluminio/?$",
+    "headers": {
+      "Location": "/letras-corporeas/letras-de-aluminio-con-luz-frontal"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/rotulos-luminosos/letras-metacrilato-fino-con-fondo-metalico/?$",
+    "headers": {
+      "Location": "/letras-corporeas"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/letreros-neon/letras-y-figuras-de-neon-flexible/?$",
+    "headers": {
+      "Location": "/letreros-neon/frases-neon"
+    },
+    "status": 308
+  },
+  {
+    "src": "^/letreros-gigantes/?$",
+    "headers": {
+      "Location": "/letras-corporeas"
+    },
+    "status": 308
+  },
     {
       "src": "/(.*)",
       "dest": "/api"
     }    
   ]
 }
+
+
+
+
+
+ 
