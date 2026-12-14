@@ -1,5 +1,8 @@
 <main class="centered-main">
-    
+   @if(showInfoPopUp) {
+   <app-info-pop-up  (popUpClosed)="cerrarAviso()"></app-info-pop-up>
+    } 
+
 @if(isEmpty()) {
     <section class="centered-section">
 <h2 class="subtitle">Tu carrito está vacío</h2>
@@ -20,14 +23,9 @@
     @for(product of cartService.items(); track $index) {
 <tr> 
         <td class="product-column">
-        
           
         <img class="product-miniature" [src]="product.customDetails && product.customDetails.svgString ? getSvgSrc(product.customDetails.svgString) : product.image" [alt]="product.name"> 
           
-            
-        
-         
-
             <div class="product-info desktop">
             <p class="product-name">{{ product.name }}</p>
              @if(product.customDetails) {
@@ -100,7 +98,8 @@
 
 <div class="cart-buttons">
 <app-button class="secondary-button" [buttonText]="'< Seguir comprando'" [buttonLink]="'/catalogo'"></app-button>
-<app-button  [buttonText]="'Finalizar pedido'" [buttonLink]="'/checkout'"></app-button>
+<!-- <app-button  [buttonText]="'Finalizar pedido'" (click)="finalizarPedido()"></app-button> -->
+<div (click)="finalizarPedido()">Finalizar pedido</div>
 </div>
 </section>
 }
