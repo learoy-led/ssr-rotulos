@@ -469,7 +469,7 @@ this.finalPrice =  Math.round(this.finalPrice * 100) / 100;
     }
 
     const totalHeight = this.lines.length * this.size + (this.lines.length - 1) * (this.size * 0.2)
-     const area = ( totalHeight * this.proportionalWidth)/10000
+    const area = ( totalHeight * this.proportionalWidth)/10000
     
 
    let variantSelected = this.product.variants.find(v => v.size >= area);
