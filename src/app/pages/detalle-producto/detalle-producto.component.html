@@ -165,21 +165,37 @@
 
   }
 
-<section class="centeres-section">
+   @if(categoryName === 'Carteles de Neón') {
+    <section class="centered-section personalizar-section">
+<app-video-banner [title]="'Así damos vida a tu neón'" 
+[description]="'Cada letrero se fabrica de forma personalizada, cuidando cada detalle desde el diseño hasta el acabado final. Descubre en este vídeo cómo transformamos una idea en un neón único, hecho especialmente para ti.'">
+</app-video-banner>
+    </section>
+    
+    <section class="centered-section personalizar-section">
+<app-icons-banner [title]="'Así recibirás tu letrero de neón'" 
+[description]="'Tu letrero llegará protegido y preparado para que puedas conectarlo fácilmente. Incluimos todo lo necesario para que puedas disfrutar de tu neón desde el primer momento.'"></app-icons-banner>
+    </section>   
+
+  }
+
+<section class="centered-section">
 <app-customers></app-customers>
 </section>
 
-  @if(productSelectedData.renderKey && productSelectedData.renderKey!=='proyector') {
+  @if(productSelectedData.renderKey && productSelectedData.renderKey!=='proyector' || categoryName === 'Carteles de Neón') {
   <section class="centered-section">
-    <app-faqs [material]="productSelectedData.renderKey === 'neon' ? 'neón' : productSelectedData.renderKey"></app-faqs>
+    <app-faqs [material]="productSelectedData.renderKey ? (productSelectedData.renderKey === 'neon' ? 'neón' : productSelectedData.renderKey) : 'neón'"></app-faqs>
   </section>
 }
 
+@if(categoryName !== 'Carteles de Neón') {
   <section class="related-products full-width-section dark-section">
     <h2 class="subtitle centered-text">
       Más {{ categoryLength < 2 ? (productSelectedData.light ? 'rótulos luminosos' : 'rótulos sin luz') : this.categoryName }} que te pueden interesar
     </h2>
     <app-items-carousel [productLight]="productSelectedData.light"></app-items-carousel>
   </section>
+  }
   }
 </main>

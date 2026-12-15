@@ -196,6 +196,13 @@ export const routes: Routes = [
     
   },
   {
+  path: 'carteles-neon', loadComponent: () =>
+  import('./pages/pagina-no-encontrada/pagina-no-encontrada.component').then(
+    (c) => c.PaginaNoEncontradaComponent
+  ),
+  canMatch: [() => environment.production]
+},
+  {
   path: 'carteles-neon/neon-yo-perreo-sola', loadComponent: () =>
   import('./pages/pagina-no-encontrada/pagina-no-encontrada.component').then(
     (c) => c.PaginaNoEncontradaComponent
