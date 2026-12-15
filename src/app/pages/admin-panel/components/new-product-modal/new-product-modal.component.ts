@@ -31,7 +31,10 @@ export class NewProductModalComponent implements OnInit {
      variants: [{
       name: '',
       size: 0,
-      price: 0
+      measures: '',
+      color: '',
+      price: 0,
+      image: '',
         }],
   }
   public selectedFiles: File[] = [];
@@ -119,8 +122,11 @@ public addVariant() {
   if(!this.newProductData.variants) return;
   this.newProductData.variants.push({
     name: '',
+    color: '',
     size: 0,
-    price: 0
+    measures: '',
+    price: 0,
+    image: '',
   });
 }
 }

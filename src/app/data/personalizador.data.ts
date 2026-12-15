@@ -431,7 +431,7 @@ name: 'azul',
     {
     name: 'verde',
     hex: '#00e600',
-         uses: ['luz'],
+         uses: ['letra'],
         materials: ['neon']
   },
       {

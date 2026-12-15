@@ -3,6 +3,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { authGuard } from './guards/auth.guard';
 import { categoryResolver } from './core/resolvers/category.resolver';
 import { productResolver } from './core/resolvers/product.resolver';
+import { environment } from '../environments/environment';
 
 export const routes: Routes = [
   {
@@ -194,6 +195,13 @@ export const routes: Routes = [
   ]
     
   },
+  {
+  path: 'carteles-neon/neon-yo-perreo-sola', loadComponent: () =>
+  import('./pages/pagina-no-encontrada/pagina-no-encontrada.component').then(
+    (c) => c.PaginaNoEncontradaComponent
+  ),
+  canMatch: [() => environment.production]
+},
   {
     path: ':category',
     loadComponent: () =>

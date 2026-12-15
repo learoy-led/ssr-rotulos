@@ -10,6 +10,8 @@ import { map, Observable } from 'rxjs';
 import { FilterButtonsComponent } from '../../shared/filter-buttons/filter-buttons.component';
 import { CardComponent } from '../../shared/card/card.component';
 import { FilterPipe } from '../../pipes/filter.pipe';
+import { FaqsComponent } from '../../shared/faqs/faqs.component';
+import { CustomersComponent } from '../../shared/customers/customers.component';
 
 
 @Component({
@@ -21,7 +23,9 @@ import { FilterPipe } from '../../pipes/filter.pipe';
     DownloadCatalogueComponent,
     FilterButtonsComponent,
     RouterModule,
-    FilterPipe
+    FilterPipe,
+    FaqsComponent,
+    CustomersComponent
   ],
   templateUrl: './detalle-categoria.component.html',
   styleUrl: './detalle-categoria.component.css',

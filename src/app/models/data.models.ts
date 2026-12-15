@@ -87,7 +87,10 @@ export interface GoboDetails {
 export interface Variant {
   size: number,
   price: number,
-  name?: string
+  name?: string,
+  measures?: string,
+  color?: string,
+  image?: string,
 }
 
 export interface FormData {

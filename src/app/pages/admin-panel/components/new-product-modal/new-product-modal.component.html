@@ -143,13 +143,40 @@ type="text"
 >
 <input 
 class="form-field" 
+type="text"
+[(ngModel)]="variant.color"
+[placeholder]="'Color de la Variante ' + ($index + 1)"
+[id]="'variantColor' + $index"
+[name]="'variantColor' + $index"
+#variantColorField="ngModel"
+>
+
+
+<label for="'variantSize' + $index">Alto (cm):</label>
+<input 
+class="form-field" 
 type="number"
 [(ngModel)]="variant.size"
 placeholder="Tamaño de la Variante"
 [id]="'variantSize' + $index"
 [name]="'variantSize' + $index"
-#variantNameField="ngModel"
+#variantSizeField="ngModel"
 >
+
+<label for="'variantMeasures' + $index">Ancho x Alto (cm):</label>
+<input 
+class="form-field" 
+type="text"
+[(ngModel)]="variant.measures"
+placeholder="Ancho x Alto"
+[id]="'variantMeasures' + $index"
+[name]="'variantMeasures' + $index"
+#variantMeasuresField="ngModel"
+>
+
+
+
+<label for="'variantPrice' + $index">Precio:</label>
 <input 
 class="form-field" 
 type="number"

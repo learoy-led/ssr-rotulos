@@ -26,6 +26,7 @@
   </section>
   }
 
+  @if(categorySelectedData.name !=='Carteles de Neón') {
   <section class="category-text-section">
     <ul class="advantages-list centered-text">
       <li>
@@ -52,6 +53,18 @@
       </li>
     </ul>
   </section>
+} @else {
+<section class="centeres-section">
+<app-customers></app-customers>
+</section>
+
+    <section class="centered-section">
+<app-faqs [material]="'neón'"></app-faqs>
+</section>
+}
+
+
+
 
   }
 </main>

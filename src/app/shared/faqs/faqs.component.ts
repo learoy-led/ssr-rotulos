@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { faqs } from '../../data/faqs';
 import { ContactDetails, Faq, Variable } from '../../models/data.models';
 import { contactDetails } from '../../data/data';
@@ -11,6 +11,8 @@ import { contactDetails } from '../../data/data';
   styleUrl: './faqs.component.css'
 })
 export class FaqsComponent implements OnChanges {
+
+  //confirmar si prescindimos del material y el tema de exterior
 
   @Input() material!: string
 
@@ -28,6 +30,7 @@ get variables(): Variable {
     telefono: contactDetails.phone
   };
 }
+
 
  ngOnChanges(): void { 
 
