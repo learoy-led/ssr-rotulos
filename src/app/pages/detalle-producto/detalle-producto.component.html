@@ -125,8 +125,10 @@
   
       </div>
     </div>
-
-  <div class="secondary-product-details">
+@if(categoryName === 'Carteles de Neón') {
+   <app-product-details [productDetails]="productSelectedData"></app-product-details>
+} @else {
+ <div class="secondary-product-details">
 
       <h2 class="small-title blue-line">Más información</h2>
 
@@ -159,9 +161,7 @@
      
 
     </div>
-
-  <!-- <app-product-details [productDetails]="productSelectedData"></app-product-details> -->
-  
+  }
 </section>
 
     @if(productSelectedData.renderKey==='neon') {
@@ -192,6 +192,15 @@
 
   }
 
+  @if(categoryName === 'Carteles de Neón') {
+  <section>
+    <h4 class="left blue" style="margin-bottom: 0;">Productos relacionados</h4>
+    <h4 class=" small-title blue-line">Neones populares</h4>
+    <app-items-carousel></app-items-carousel>
+  </section>
+  }
+
+
 <section class="centered-section">
 <app-customers></app-customers>
 </section>
@@ -202,12 +211,13 @@
   </section>
 }
 
+
 @if(categoryName !== 'Carteles de Neón') {
   <section class="related-products full-width-section dark-section">
     <h2 class="subtitle centered-text">
-      Más {{ categoryLength < 2 ? (productSelectedData.light ? 'rótulos luminosos' : 'rótulos sin luz') : this.categoryName }} que te pueden interesar
+      Más {{ this.categoryName }} que te pueden interesar
     </h2>
-    <app-items-carousel [productLight]="productSelectedData.light"></app-items-carousel>
+    <app-items-carousel></app-items-carousel>
   </section>
   }
   }

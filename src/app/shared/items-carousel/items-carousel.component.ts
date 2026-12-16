@@ -31,8 +31,6 @@ export class ItemsCarouselComponent implements OnInit, OnDestroy {
   private categorySub: Subscription = new Subscription();
   public productsSub: Subscription = new Subscription();
   public currentProductSuub: Subscription = new Subscription();
-
-  @Input() productLight = false
   
 
   constructor(private route: ActivatedRoute, private getProductsService: GetProductsService) {}
@@ -65,18 +63,11 @@ carouselNextElements() {
         this.productSlug = params.get('product') ?? ''
 
         if (this.categorySlug !== '') {
+ 
           this.productsSub = this.getProductsService.getProductsByCategory(this.categorySlug).subscribe(
        (products) => { 
         this.products = products.filter(prod => prod.slug !== this.productSlug)
         this.productsShown = this.products.slice(this.currentIndex,this.currentIndex + 5)
-        if ( this.products.length < 2) {
-           this.productsSub = this.getProductsService.getAllProducts().subscribe(
-             (products) => {
-              this.products = products.filter(prod => prod.light ===  this.productLight && prod.slug !== this.productSlug)
-              this.productsShown = this.products.slice(this.currentIndex,this.currentIndex + 5)
-              }
-            )
-                    }
        }
      )
           } else {

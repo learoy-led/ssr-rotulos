@@ -45,7 +45,8 @@ import { ProductDetailsComponent } from '../../shared/product-details/product-de
     CustomersComponent,
     GoboColorsComponent,
     ColorPickerComponent,
-    ContactLegendComponent
+    ContactLegendComponent,
+    ProductDetailsComponent
   ],
   templateUrl: './detalle-producto.component.html',
   styleUrl: './detalle-producto.component.css',

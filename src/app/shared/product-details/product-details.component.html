@@ -1,6 +1,6 @@
  <div class="secondary-product-details">
 
-      <h2 class="small-title blue-line">Más información</h2>
+      <h2 class="small-title blue-line">{{ productDetails().description ? 'Mäs información' : 'Características'  }}</h2>
 
       <h4 class="left blue">
         {{
@@ -14,18 +14,22 @@
           <h4 class="orange">Material</h4>
           <div [innerHTML]="productDetails().material"></div>
         </li>
+        @if(productDetails().design) {
         <li>
           <h4 class="fuchsia">Diseño</h4>
            <div [innerHTML]="productDetails().design"></div>
         </li>
+        }
         <li>
           <h4 class="green">Instalación</h4>
            <div [innerHTML]="productDetails().installation"></div>
         </li>
+        @if(productDetails().application.split(' ').length !== 1) {
         <li>
           <h4 class="blue">Aplicación</h4>
            <div [innerHTML]="productDetails().application"></div>
         </li>
+        }
          <li>
           <h4 class="blue">Garantía</h4>
            <div [innerHTML]="productDetails().warranty"></div>
