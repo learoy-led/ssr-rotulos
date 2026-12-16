@@ -1,0 +1,18 @@
+.secondary-product-details {
+  padding-top: 52px
+}
+
+.selected-product-details {
+    display: flex;
+    flex-direction: column;
+    gap:18px
+  }
+
+  .selected-product-details > li {
+       display: flex;
+    flex-direction: column;
+  }
+ 
+  .selected-product-details h4 {
+    margin-bottom: 10px;
+  }

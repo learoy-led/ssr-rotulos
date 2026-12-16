@@ -37,11 +37,12 @@ export interface Product {
   slug: string;
   order?: number;
   images: string[];
-  description: string;
+  description?: string;
   material: string;
-  design: string;
+  design?: string;
   installation: string;
   application: string;
+  warranty: string;
   light: boolean;
   metaDescription: string;
   categories: Category[];
@@ -60,6 +61,7 @@ export interface ProductPurchased {
   customDetails?: CustomDetails;
   goboDetails?: GoboDetails;
   variantName?: string;
+  color?: string
   _id?: string
 }
 

@@ -107,6 +107,15 @@ name="application"
   >
 </app-rich-text>  
 
+<label class="label blue" for="warranty">Garantía:</label>
+   <app-rich-text
+name="warranty" 
+ id="warranty" 
+[(ngModel)]="updateProductData.warranty"
+  #warrantyField="ngModel"
+  >
+</app-rich-text>  
+
 <div  class="colors-form-section">
 @for(color of updateProductData.colors; track $index) {
    <fieldset   class="variant-row"> 

@@ -25,6 +25,7 @@ export class NewProductModalComponent implements OnInit {
     design: '',
     installation: '',
     application: '',
+    warranty: '',
     light: false,
     metaDescription: '',
     categories: [],

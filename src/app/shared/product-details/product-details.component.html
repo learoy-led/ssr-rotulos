@@ -1,0 +1,37 @@
+ <div class="secondary-product-details">
+
+      <h2 class="small-title blue-line">Más información</h2>
+
+      <h4 class="left blue">
+        {{
+          productDetails().name.charAt(0).toUpperCase() +
+            productDetails().name.slice(1)
+        }}
+      </h4>
+
+         <ul class="selected-product-details left">
+        <li>
+          <h4 class="orange">Material</h4>
+          <div [innerHTML]="productDetails().material"></div>
+        </li>
+        <li>
+          <h4 class="fuchsia">Diseño</h4>
+           <div [innerHTML]="productDetails().design"></div>
+        </li>
+        <li>
+          <h4 class="green">Instalación</h4>
+           <div [innerHTML]="productDetails().installation"></div>
+        </li>
+        <li>
+          <h4 class="blue">Aplicación</h4>
+           <div [innerHTML]="productDetails().application"></div>
+        </li>
+         <li>
+          <h4 class="blue">Garantía</h4>
+           <div [innerHTML]="productDetails().warranty"></div>
+        </li>
+      </ul>
+ 
+     
+
+    </div>

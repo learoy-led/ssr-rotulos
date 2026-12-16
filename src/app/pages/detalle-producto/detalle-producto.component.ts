@@ -1,5 +1,5 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { Product, Variant } from '../../models/data.models';
+import { Component, ElementRef, OnInit, signal, ViewChild } from '@angular/core';
+import { Color, Product, Variant } from '../../models/data.models';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
 import { ItemsCarouselComponent } from '../../shared/items-carousel/items-carousel.component';
@@ -22,6 +22,10 @@ import { IconsBannerComponent } from '../../shared/icons-banner/icons-banner.com
 import { VideoBannerComponent } from '../../shared/video-banner/video-banner.component';
 import { CustomersComponent } from '../../shared/customers/customers.component';
 import { GoboColorsComponent } from '../../shared/gobo-colors/gobo-colors.component';
+import { materials } from '../../data/personalizador.data';
+import { ColorPickerComponent } from '../../shared/color-picker/color-picker.component';
+import { ContactLegendComponent } from '../../shared/contact-legend/contact-legend.component';
+import { ProductDetailsComponent } from '../../shared/product-details/product-details.component';
 
 @Component({
   selector: 'app-detalle-producto',
@@ -39,7 +43,9 @@ import { GoboColorsComponent } from '../../shared/gobo-colors/gobo-colors.compon
     IconsBannerComponent,
     VideoBannerComponent,
     CustomersComponent,
-    GoboColorsComponent
+    GoboColorsComponent,
+    ColorPickerComponent,
+    ContactLegendComponent
   ],
   templateUrl: './detalle-producto.component.html',
   styleUrl: './detalle-producto.component.css',
@@ -57,6 +63,7 @@ export class DetalleProductoComponent implements OnInit {
     design: '',
     installation: '',
     application: '',
+    warranty: '',
     light: false,
     metaDescription: '',
     renderKey: '',
@@ -77,7 +84,9 @@ export class DetalleProductoComponent implements OnInit {
   public downArrow: string = iconPaths.downArrow;
   public upArrow: string = iconPaths.upArrow;
   public isAtBottom: boolean = false;
-
+  
+  public neonColors: Color[] = (materials.find(material => material.name === 'neon')!.colors).slice(2,10);
+  public selectedColor = signal<any>(null);
 
   @ViewChild('imagesCarousel') imagesCarousel!: ElementRef<HTMLUListElement>;
 
@@ -92,7 +101,9 @@ export class DetalleProductoComponent implements OnInit {
     private cartService: CartService,
   ) {}
 
+
   public ngOnInit() {
+
     this.route.data.subscribe((data) => {
       this.productSelectedData = data['product'];
 
@@ -167,6 +178,7 @@ export class DetalleProductoComponent implements OnInit {
       image: this.productSelectedData.images[0],
       price: this.selectedVariant.price,
       variantName: this.selectedVariant.name,
+      color: this.selectedColor().name,
       qty: 1,
     };
 
@@ -187,4 +199,14 @@ export class DetalleProductoComponent implements OnInit {
       behavior: 'smooth',
     });
   }
+
+  onColorChange(color: Color) {
+  this.selectedColor.set(color);
+  const colorName = this.selectedColor().name.toUpperCase().replace(' ', '-')
+  const index = this.productSelectedData.images.findIndex((image) => image.toUpperCase().includes(colorName))
+   if (index !== -1) {
+    this.mainImageIndex = index;
+  }
+  
+}
 }

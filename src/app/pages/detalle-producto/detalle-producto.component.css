@@ -8,6 +8,11 @@
   margin: auto;
 }
 
+.product-price {
+  display: flex;
+  flex-direction: column;
+}
+
 .secondary-product-details {
   padding-top: 52px
 }
@@ -171,10 +176,6 @@ white-space: nowrap;
  text-transform: capitalize;
 }
 
-.add-cart-left {
-  margin-left: 60px;
-}
-
 .solo-movil {
     display: none;
   }
@@ -222,3 +223,5 @@ height: 100%
 display: none;
 }
 }
+
+

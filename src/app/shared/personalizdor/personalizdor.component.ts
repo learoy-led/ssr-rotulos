@@ -10,11 +10,12 @@ import { PricePipe } from '../../pipes/price.pipe';
 import { Router } from '@angular/router';
 import { FontsService } from '../../services/fonts.service';
 import { ColorModalComponent } from '../color-modal/color-modal.component';
+import { ContactLegendComponent } from '../contact-legend/contact-legend.component';
 
 
 @Component({
   selector: 'app-personalizdor',
-  imports: [ReactiveFormsModule, CommonModule, PricePipe, ColorModalComponent],
+  imports: [ReactiveFormsModule, CommonModule, PricePipe, ColorModalComponent, ContactLegendComponent],
   templateUrl: './personalizdor.component.html',
   styleUrl: './personalizdor.component.css'
 })
@@ -77,7 +78,7 @@ previousBaseColor?: Color | null;
 
 
   finalPrice: number = 0
-  neonMinimumPrice = 10000
+  neonMinimumPrice = 11500
 
   lines: string[] = [];
 

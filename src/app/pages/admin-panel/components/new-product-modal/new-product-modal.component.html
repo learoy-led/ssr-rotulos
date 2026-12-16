@@ -79,8 +79,7 @@ name="renderKey"
 <label for="description">Descripción del nuevo producto:</label>
 <app-rich-text
 name="description" 
-[(ngModel)]="newProductData.description"
-required  
+[(ngModel)]="newProductData.description"  
   id="description" 
   #descriptionField="ngModel"
   >
@@ -100,8 +99,7 @@ required
 <label for="design">Describe el diseño del nuevo producto:</label>
 <app-rich-text
 name="design" 
-[(ngModel)]="newProductData.design"
-required  
+[(ngModel)]="newProductData.design"  
   id="design" 
   #designField="ngModel"
   >
@@ -124,6 +122,16 @@ name="application"
 required  
   id="application" 
   #applicationField="ngModel"
+  >
+</app-rich-text>
+
+<label for="warranty">Garantía del nuevo producto:</label>
+<app-rich-text
+name="warranty" 
+[(ngModel)]="newProductData.warranty"
+required  
+  id="warranty" 
+  #warrantyField="ngModel"
   >
 </app-rich-text>
 

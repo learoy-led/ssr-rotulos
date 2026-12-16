@@ -337,7 +337,7 @@ type="range"
 [max]="material?.maxHeight || 200" 
 formControlName="size" 
 id="size">
-<span class="small-legend">*Para un alto superior a {{ material?.maxHeight || 200}} cm, <a class="small-legend" href="/contacto">contacta con nosotros ></a></span>
+<app-contact-legend [legend]="`*Para un alto superior a ${material?.maxHeight || 200} cm, `"></app-contact-legend>
 </div>
 
  <div class="form-group">

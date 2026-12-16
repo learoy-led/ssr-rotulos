@@ -67,9 +67,14 @@
 
       <div class="product-texts">
     
-      <h1 class="small-title blue-line">{{ productSelectedData.name }}</h1>
-      
- <div class="product-description left" [innerHTML]="productSelectedData.description"></div>
+      <h1 class="small-title">{{ productSelectedData.name }}</h1>
+
+      <p class="product-price"><span class="small-title blue">{{ selectedVariant.price | price }}</span> IVA Incl.</p>
+      <!-- <p class="left">Precio <span class="price">{{ selectedVariant.price | price }}</span> IVA Incl.</p> -->
+
+      <p>Personaliza tu neón</p>
+
+ <div class="product-description" [innerHTML]="productSelectedData.description"></div>
 
 
 @if(productSelectedData.renderKey === 'proyector') {
@@ -83,8 +88,11 @@
           [buttonText]="'Pedir presupuesto'"
           [buttonLink]="'/contacto'"
         ></app-button> }
-        @else {       
-<div class="variant-picker left">
+        @else {     
+          @if(categoryName === 'Carteles de Neón') {
+<app-color-picker [colors]="neonColors"   (colorChange)="onColorChange($event)"></app-color-picker>
+  }  
+<div class="variant-picker">
  @for(variant of productSelectedData.variants; track i; let i = $index) {
     <input
       [(ngModel)]="selectedVariant"
@@ -101,11 +109,15 @@
       class="variant-preview"
        >{{variant.name}}</label>
   }
+  <app-contact-legend [legend]="'*Para un tamaño personalizado, '"></app-contact-legend>
      </div>    
-   
-          <p class="left">Precio <span class="price">{{ selectedVariant.price | price }}</span> IVA Incl.</p>
 
-           <button class="add-cart-left button" (click)="onAddToCart()">Añadir al carrito</button>
+       
+
+   
+          
+
+           <button class="button" (click)="onAddToCart()">Añadir al carrito</button>
         }
 
          }
@@ -148,8 +160,9 @@
 
     </div>
 
+  <!-- <app-product-details [productDetails]="productSelectedData"></app-product-details> -->
   
-  </section>
+</section>
 
     @if(productSelectedData.renderKey==='neon') {
     <section class="centered-section personalizar-section">
