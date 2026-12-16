@@ -421,6 +421,10 @@ padding-left: 40px
     .subtitle {
       font-size: 18px;
     }
+
+    .small-icon svg {
+     height: 20px;
+}
     }
 
 
