@@ -52,7 +52,9 @@ export class DetalleCategoriaComponent implements OnInit {
 public productsShown$!: Observable<Product[]>;
 
     public itemSelected: string = ''
- 
+    public applications$: any;
+    public lightItems = ["Rótulos luminosos","Rótulos sin luz"]
+    public filterParam: string = '' 
 
   constructor(
     private route: ActivatedRoute,
@@ -73,6 +75,13 @@ public productsShown$!: Observable<Product[]>;
           const slug = this.categorySelectedData?.slug ?? '';
   
           this.allProducts$ = this.getProductsService.getProductsByCategory(slug)
+
+          this.applications$ = this.allProducts$?.pipe(
+  map(products => [
+    ...new Set(products.map(product => product.application))
+  ]) 
+)
+
           this.productsShown$  =  this.allProducts$
 
           this.seoService.updateSeoDynamicTags(
@@ -98,18 +107,14 @@ public productsShown$!: Observable<Product[]>;
   //   });
   // }
 
-  public onItemSelectedChange(item: string) {
+  public onItemSelectedChange(item: string, filterParam: string) {
+   
 this.itemSelected = item;
+this.filterParam = filterParam;
 if (item === '') {
   this.productsShown$ = this.allProducts$
   return
-}
-
-this.productsShown$ = this.allProducts$?.pipe(
-  map(products => 
-  item === 'Rótulos luminosos' ? products.filter(product => product.light) : products.filter(product => !product.light)
-))
-  
+} 
 }
 
 }

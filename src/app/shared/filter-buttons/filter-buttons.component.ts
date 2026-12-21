@@ -1,6 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { map } from 'rxjs';
-import { GetProductsService } from '../../core/services/get-products.service';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,41 +9,15 @@ import { CommonModule } from '@angular/common';
     styleUrl: './filter-buttons.component.css'
 })
 
-export class FilterButtonsComponent implements OnInit {
+export class FilterButtonsComponent {
 
-public items: string[] = [];
-
-@Input() filterParam: string = '';
+@Input() items: string[] = [];
 @Input() itemSelected: string = '';
 
-
-
 @Output() itemSelectedUpdate = new EventEmitter<string>()
-public selectedItemIndex: number | null = null
 
-constructor( private getProductsService: GetProductsService ){}
-
-ngOnInit() {
- 
-  if (this.filterParam === 'light') {
-  this.items = ["Rótulos luminosos", "Rótulos sin luz"]
-  } 
-
-   if (this.filterParam === 'categories') {
-   this.getProductsService.getCategories().subscribe(categories => {
-    this.items = categories.map(cat => cat.name);
-  }
-)
-     
-  } 
-  
-}
-
-
-public updateFilterCategory(itemName: string, index: number | null) {
-  this.itemSelected = itemName
-  this.itemSelectedUpdate.emit(this.itemSelected)
-  this.selectedItemIndex = index
+public updateFilter(item: string) {
+  this.itemSelectedUpdate.emit(item)
 };
 
 }

@@ -23,6 +23,7 @@ public itemSelected: string = ''
 public productsInCategory$?: Observable <Product[]>
 private productsCache = new Map<string, Observable<Product[]>>();
 
+public lightParams = ["Rótulos luminosos", "Rótulos sin luz"]
 
   constructor(private getProductsService: GetProductsService  ){} 
 

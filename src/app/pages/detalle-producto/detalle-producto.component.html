@@ -69,10 +69,12 @@
     
       <h1 class="small-title">{{ productSelectedData.name }}</h1>
 
+          @if(!productSelectedData.renderKey) {
       <p class="product-price"><span class="small-title blue">{{ selectedVariant.price | price }}</span> IVA Incl.</p>
-      <!-- <p class="left">Precio <span class="price">{{ selectedVariant.price | price }}</span> IVA Incl.</p> -->
-
+        @if(categoryName === 'Carteles de Neón') {
       <p>Personaliza tu neón</p>
+      }
+ }
 
  <div class="product-description" [innerHTML]="productSelectedData.description"></div>
 

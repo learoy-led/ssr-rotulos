@@ -9,10 +9,10 @@
     <section class="centered-section">
     <h1 class="centered-text">Modelos de rotulación</h1>
     <h3 class="subtitle blue">Escoge tu estilo</h3>
-<app-filter-buttons [filterParam]="'light'" [itemSelected]="itemSelected" (itemSelectedUpdate)="onFilterChange($event)"></app-filter-buttons>
+<app-filter-buttons [items]="lightParams" [itemSelected]="itemSelected" (itemSelectedUpdate)="onFilterChange($event)"></app-filter-buttons>
 @for(category of categories$ | async ; track category.name; let i = $index) {
   
-  @if(getProductsInCategory(category.slug) | async | filter:itemSelected; as products) {
+  @if(getProductsInCategory(category.slug) | async | filter:itemSelected:'light'; as products) {
     @if(products.length) {
   <div class="category">
       <h2 class="small-title centered-text">{{category.name}}</h2>
