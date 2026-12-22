@@ -22,9 +22,7 @@
         @for (product of products; track product._id) {
         
   <li class="product-card">
-      <a [routerLink]="[`/${category?.slug}/${product.slug}`]">
     <app-card [product]="product"></app-card>
-</a>
 </li>
 }
       </ul>

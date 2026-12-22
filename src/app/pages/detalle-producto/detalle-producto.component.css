@@ -173,7 +173,6 @@ border: 1px solid var(--color-grey);
 padding: 4px 8px;
 text-align: center;
 white-space: nowrap;
- text-transform: capitalize;
 }
 
 .solo-movil {

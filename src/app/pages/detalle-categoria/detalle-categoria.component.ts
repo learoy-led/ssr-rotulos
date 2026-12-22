@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Category, Product } from '../../models/data.models';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { SeoService } from '../../core/services/seo.service';
@@ -12,6 +12,7 @@ import { CardComponent } from '../../shared/card/card.component';
 import { FilterPipe } from '../../pipes/filter.pipe';
 import { FaqsComponent } from '../../shared/faqs/faqs.component';
 import { CustomersComponent } from '../../shared/customers/customers.component';
+import { AsideFiltersComponent } from '../../shared/aside-filters/aside-filters.component';
 
 
 @Component({
@@ -25,7 +26,8 @@ import { CustomersComponent } from '../../shared/customers/customers.component';
     RouterModule,
     FilterPipe,
     FaqsComponent,
-    CustomersComponent
+    CustomersComponent,
+    AsideFiltersComponent
   ],
   templateUrl: './detalle-categoria.component.html',
   styleUrl: './detalle-categoria.component.css',
@@ -47,14 +49,15 @@ export class DetalleCategoriaComponent implements OnInit {
   };
   public pdfCatalogueVisible?: boolean;
   public isLoading: boolean = true;
-  //public products$?: Observable <Product[]>;
   public allProducts$!: Observable<Product[]>;
 public productsShown$!: Observable<Product[]>;
 
-    public itemSelected: string = ''
+   public itemSelected = signal<string>('');
+    public filterParam = signal<string>(''); 
+    
     public applications$: any;
     public lightItems = ["Rótulos luminosos","Rótulos sin luz"]
-    public filterParam: string = '' 
+     
 
   constructor(
     private route: ActivatedRoute,
@@ -107,14 +110,16 @@ public productsShown$!: Observable<Product[]>;
   //   });
   // }
 
-  public onItemSelectedChange(item: string, filterParam: string) {
+public onItemSelectedChange(item: string, filterParam: string) {
    
-this.itemSelected = item;
-this.filterParam = filterParam;
+this.itemSelected.set(item);
+this.filterParam.set(filterParam);
+
 if (item === '') {
   this.productsShown$ = this.allProducts$
   return
 } 
 }
+
 
 }

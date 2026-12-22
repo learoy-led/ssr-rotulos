@@ -71,6 +71,11 @@
 
           @if(!productSelectedData.renderKey) {
       <p class="product-price"><span class="small-title blue">{{ selectedVariant.price | price }}</span> IVA Incl.</p>
+
+        @if(categoryName === 'Carteles de Neón' && productSelectedData.images.length < 3 ) {
+      <p>Color único</p>
+      }
+
         @if(categoryName === 'Carteles de Neón') {
       <p>Personaliza tu neón</p>
       }
@@ -91,9 +96,14 @@
           [buttonLink]="'/contacto'"
         ></app-button> }
         @else {     
-          @if(categoryName === 'Carteles de Neón') {
-<app-color-picker [colors]="neonColors"   (colorChange)="onColorChange($event)"></app-color-picker>
+          @if(categoryName === 'Carteles de Neón' && productSelectedData.images.length > 3) {
+<app-color-picker [colors]="neonColors" renderLabel (colorChange)="onColorChange($event)"></app-color-picker>
   }  
+
+  @if(categoryName === 'Carteles de Neón') {
+<p>Tamaño: an x al* (Selecciona un tamaño)</p>
+  }  
+
 <div class="variant-picker">
  @for(variant of productSelectedData.variants; track i; let i = $index) {
     <input
@@ -114,10 +124,6 @@
   <app-contact-legend [legend]="'*Para un tamaño personalizado, '"></app-contact-legend>
      </div>    
 
-       
-
-   
-          
 
            <button class="button" (click)="onAddToCart()">Añadir al carrito</button>
         }

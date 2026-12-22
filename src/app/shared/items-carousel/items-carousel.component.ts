@@ -2,7 +2,7 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Product } from '../../models/data.models';
 import { Subscription } from 'rxjs';
 import { GetProductsService } from '../../core/services/get-products.service';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { CardComponent } from '../card/card.component';
 import { iconPaths } from '../../data/data';
 import { CommonModule } from '@angular/common';
@@ -11,7 +11,7 @@ import { IconComponent } from '../icon/icon.component';
 @Component({
     selector: 'app-items-carousel',
       standalone: true,
-    imports: [CardComponent, RouterModule, CommonModule, IconComponent],
+    imports: [CardComponent, CommonModule, IconComponent],
     templateUrl: './items-carousel.component.html',
     styleUrl: './items-carousel.component.css'
 })

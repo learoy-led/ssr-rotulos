@@ -1,23 +1,30 @@
 <main class="category-page">
   @if (categorySelectedData) {
-  <section class="centered-section">
-    <h1 class="centered-text">{{ categorySelectedData.name }}</h1>
-    
-      @if (categorySelectedData.slug === 'letras-corporeas') {
-<app-filter-buttons [items]="lightItems" [itemSelected]="itemSelected" (itemSelectedUpdate)="onItemSelectedChange($event, 'light')"></app-filter-buttons>
+ 
+   
+<div class="page-layout">
+      @if (categorySelectedData.slug === 'carteles-neon') {
+<app-aside-filters [applications]="applications$ | async"
+(itemSelected)="onItemSelectedChange($event.item, $event.filterParam)"
+></app-aside-filters>
         }
-        @if (categorySelectedData.slug === 'carteles-neon') {
-<app-filter-buttons [items]="(applications$ | async) ?? []" [itemSelected]="itemSelected" (itemSelectedUpdate)="onItemSelectedChange($event, 'application')"></app-filter-buttons>
+        <div class="main-content">
+  <section class="centered-section">   
+     <h1 class="centered-text">{{ categorySelectedData.name }}</h1>
+      @if (categorySelectedData.slug === 'letras-corporeas') {
+<app-filter-buttons [items]="lightItems" 
+[itemSelected]="itemSelected()" 
+(itemSelectedUpdate)="onItemSelectedChange($event, 'light')"
+></app-filter-buttons>
         }
 
 <ul class="products-list">
 
-        @for (product of productsShown$ | async | filter: itemSelected : filterParam; track product._id) {
+        @for (product of productsShown$ | async 
+        | filter: itemSelected() : filterParam(); track product._id) {
         
   <li class="product-card">
-      <a [routerLink]="[`/${categorySelectedData.slug}/${product.slug}`]">
     <app-card [product]="product"></app-card>
-</a>
 </li>
 }
       </ul>
@@ -68,7 +75,7 @@
 }
 
 
-
-
+</div>
+</div>
   }
 </main>

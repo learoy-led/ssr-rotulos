@@ -6,11 +6,9 @@
       <h2 class="small-title centered-text">Luminosos y letreros para tiendas</h2>
 <ul class="products-list featured">
   @for (product of products$ | async ; track product._id) {
-  <li class="product-card" (click)="selectProduct(product) ">
-      
-    <app-card [product]="product"></app-card>
- 
-</li>
+  <li class="product-card">
+          <app-card [product]="product"></app-card>
+ </li>
 }
 </ul>
 </section>

@@ -8,9 +8,7 @@
 <ul class="cards-list desktop-carousel">
         @for (product of productsShown; track product._id) {       
   <li class="product-card">
-      <a [routerLink]="[`/${categorySlug}/${product.slug}`]">
     <app-card [product]="product"></app-card>
-</a>
 </li>
 }
 </ul>
@@ -18,9 +16,7 @@
 <ul class="cards-list mobile-carousel">
         @for (product of products; track product._id) {       
   <li class="product-card">
-      <a [routerLink]="[`/${categorySlug}/${product.slug}`]">
     <app-card [product]="product"></app-card>
-</a>
 </li>
 }
 </ul>

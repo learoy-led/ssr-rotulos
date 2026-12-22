@@ -216,3 +216,8 @@ export interface Variable {
   correo: string,
   telefono: string
 };
+
+export interface Filters {
+  application: string;
+  color: string;
+}

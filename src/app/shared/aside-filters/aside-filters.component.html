@@ -1,0 +1,33 @@
+<aside>
+
+<fieldset>
+<legend>Categoría</legend>
+<ul>   
+@for(application of applications() ?? [];  track i ; let i = $index) {
+    <li><input name="application" type="radio" 
+          [value]="application"
+          (change)="onApplicationChange(application)">
+          <label>{{application}}</label>
+        </li>
+}
+</ul>
+</fieldset>
+
+<p>Precio barrita</p>
+
+<fieldset>
+<legend>Ordenar por precio</legend>
+<input type="radio" (click)="orderItems('descending')"><label>De mayor a menor</label>
+<input type="radio" (click)="orderItems('ascending')"><label>De menor a mayor</label>
+</fieldset>
+
+<fieldset>
+<legend>Color</legend>
+<app-color-picker [colors]="neonColors" (colorChange)="onColorChange($event)"></app-color-picker>
+<button type="button" (click)="onColorChange(null)">
+  Todos los colores
+</button>
+</fieldset>
+
+<button (click)="removeFilters()">Limpiar filtros</button>
+</aside>

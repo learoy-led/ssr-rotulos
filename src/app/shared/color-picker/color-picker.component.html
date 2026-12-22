@@ -1,5 +1,8 @@
-<label> Selecciona un color:</label> 
-  <div class="color-picker">
+@if(renderLabel()) {
+  <label> Selecciona un color:</label> 
+  }
+
+<div class="color-picker">
   @for(color of colors(); track $index; let i = $index) {
     
     @if(color.uses?.includes('letra')) {
@@ -7,14 +10,14 @@
           <span class="color-legend">{{color.name}}</span>
       <input
       type="radio"
-      [id]="'color-' + i"
-      name="color"
+   [id]="'color-' + componentId + '-' + i"
+       [name]="'color-' + componentId"
       [checked]="selectedColor() === color"
       (change)="selectColor(color)"
       hidden>
 
     <label
-      [for]="'color-' + i"
+      [for]="'color-' + componentId + '-' + i"
       class="color-square"
       [style.background]="color.hex"
        ></label>

@@ -1,3 +1,4 @@
+<a [routerLink]="[`/${categorySlug}/${product.slug}`]">
 <div class="image-container">
 <img class="card-image" 
   loading="lazy"
@@ -5,12 +6,26 @@
    width="192"
   height="192"
   
-[src]="product.images[0] | cloudinary:192" [alt]="product.images[0] | alt" />
+[src]="product.images[mainImageIndex] | cloudinary:192" [alt]="product.images[mainImageIndex] | alt" />
 </div>
+</a>
+
 <div class="texts-container">
+
+  <a [routerLink]="[`/${categorySlug}/${product.slug}`]">
 <p class="product-name">{{ product.name }}</p>
+</a>
+
+ @if(product.name.includes('Neón "') && product.images.length < 3) {
+<p>Multicolor</p>
+}
+@if(product.name.includes('Neón "') && product.images.length > 2) {
+<app-color-picker [colors]="neonColors" (colorChange)="changeProductImage($event)"></app-color-picker>
+}
+
  @if(mainVariant) {
     <p class="price">{{ mainVariantPrice | price }}</p>
     }
     </div>
   
+   

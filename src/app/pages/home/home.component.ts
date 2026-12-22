@@ -9,7 +9,6 @@ import { TextsSectionComponent } from '../../shared/texts-section/texts-section.
 import { HomeCarouselComponent } from './components/home-carousel/home-carousel.component';
 import { PlatformService } from '../../core/services/platform.service';
 import { CardComponent } from '../../shared/card/card.component';
-import { Router } from '@angular/router';
 import { BannerPersonalizarComponent } from '../../shared/banner-personalizar/banner-personalizar.component';
 import { ButtonComponent } from '../../shared/button/button.component';
 import { CustomersComponent } from '../../shared/customers/customers.component';
@@ -36,7 +35,7 @@ export class HomeComponent implements OnInit {
   public products$?: Observable<Product[]>;
 
 
-  constructor(private router: Router, private getProductsService: GetProductsService, private schemaService: SchemaService, private platformService: PlatformService) {}
+  constructor(private getProductsService: GetProductsService, private schemaService: SchemaService, private platformService: PlatformService) {}
 
   public ngOnInit() {
     this.categories$ = this.getProductsService.getCategories();
@@ -46,8 +45,4 @@ export class HomeComponent implements OnInit {
     this.schemaService.insertSchema(this.schemaService.getWebSiteSchema(), 'schema-website')
   }
 
- public selectProduct(element: Product ) {
-   const categorySlug$ = this.getProductsService.getCategoryWithProductSlug(element.slug)
-categorySlug$.subscribe((category => this.router.navigateByUrl(`/${category?.slug}/${element.slug}`))) 
-     }
 }
